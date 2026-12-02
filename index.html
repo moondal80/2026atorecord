@@ -50,9 +50,10 @@ padding-bottom:40px}
   <h1>2026 아토 연말결산</h1>
  </div>
  <p class="hint">공연을 탭하세요<br><b>1번</b> 관람 · <b style="color:#ff5a5f">2번</b> 최애 · <b style="color:#fff">3번</b> 해제</p>
+ <div class="opt"><button id="ca">전체 관람 체크</button><button id="cn">전체 해제</button></div>
  <div class="count"><div class="big"><span id="n">0</span><small> / <span id="tot">0</span></small></div><div class="sub">관람 <span id="seen">0</span>회 · 최애 <span id="fav">0</span>회</div><div class="sq" id="sq"></div></div>
  <div id="list"></div>
- <div class="btns"><button id="rs">초기화</button><button id="dl">이미지 저장</button></div>
+ <div class="btns"><button id="dl">이미지 저장</button></div>
 </div>
 <div id="ov"><div style="font-size:14px;text-align:center;line-height:1.5">결과 이미지예요 · 길게 눌러 저장하거나 캡처하세요</div><img id="oi" alt=""><button onclick="this.parentNode.style.display='none'" style="padding:10px 22px;font:inherit">닫기</button></div>
 <script>
@@ -111,7 +112,8 @@ function render(){
  n.textContent=seen.length;tot.textContent=SHOWS.length;document.getElementById("seen").textContent=seen.length;document.getElementById("fav").textContent=fav.length;
  sq.innerHTML=SHOWS.map(s=>{const v=st[sid(s)]||0;return `<i class="${v==2?"fav":v?"on":""}"></i>`}).join("");
 }
-document.getElementById("rs").onclick=()=>{if(!confirm("모든 체크를 초기화할까요?"))return;SHOWS.forEach(s=>{delete st[sid(s)];save(s)});render()};
+document.getElementById("ca").onclick=()=>{SHOWS.forEach(s=>{if(!st[sid(s)]){st[sid(s)]=1;save(s)}});render()};
+document.getElementById("cn").onclick=()=>{SHOWS.forEach(s=>{delete st[sid(s)];save(s)});render()};
 let ratio="3:4";
 function makeImg(){
  const W=1080,H=ratio==="1:1"?1080:1440,sm=H===1080,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
