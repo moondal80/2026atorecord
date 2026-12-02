@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 아토 연말결산</title>
+<style>
+:root{--blue:#1697dc;--ink:#1a1a1c;--ink2:#26262a;--red:#e0141b;--pink:#f6d9ee;--text:#f6d9ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--red)}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--text)}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;border:10px solid var(--red);background:var(--ink);
+padding-bottom:40px}
+.hero{position:relative;height:210px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:30px;letter-spacing:2px;color:var(--blue);-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
+.hint{margin:14px 18px 0;font-size:13px;text-align:center;opacity:.85;line-height:1.6}
+.hint b{color:var(--blue)}
+.count{margin:14px 18px;padding:14px;border:2px solid var(--blue);background:rgba(22,151,220,.12);text-align:center;border-radius:4px}
+.count .big{font-size:34px;font-weight:800;color:var(--blue);line-height:1;text-shadow:2px 2px 0 #000}
+.count .big small{font-size:20px;color:var(--pink)}
+.count .sub{margin-top:6px;font-size:14px}
+.sq{display:flex;gap:3px;justify-content:center;margin-top:12px}
+.sq i{flex:1;max-width:18px;aspect-ratio:1;border:2px solid var(--blue);display:block}
+.sq i.on{background:var(--blue)}.sq i.fav{background:var(--red);border-color:var(--red)}
+.month{margin:22px 18px 8px;font-size:20px;font-weight:800;color:var(--blue);display:flex;align-items:center;gap:10px}
+.month:after{content:"";flex:1;border-top:2px dashed var(--blue);opacity:.6}
+.show{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:8px 18px;padding:12px;background:var(--ink2);color:var(--text);border:2px solid #3a3a40;border-radius:4px;font:inherit;text-align:left;cursor:pointer;user-select:none}
+.show .d{min-width:44px;text-align:center;font-size:22px;font-weight:800;line-height:1}
+.show .d small{display:block;font-size:11px;font-weight:500;opacity:.7;margin-top:4px}
+.show .m{flex:1;min-width:0}.show .t{font-weight:700;font-size:15px}.show .v{font-size:13px;opacity:.75;margin-top:2px}
+.show .k{width:34px;height:34px;border:2px solid #555;display:grid;place-items:center;font-size:18px;font-weight:800}
+.show.s1{border-color:var(--blue);background:rgba(22,151,220,.22)}
+.show.s1 .k{background:var(--blue);border-color:var(--blue);color:#000}
+.show.s2{border-color:var(--red);background:rgba(224,20,27,.18)}
+.show.s2 .k{background:var(--red);border-color:var(--red);color:#fff}
+.btns{margin:28px 18px 0;display:flex;gap:10px}
+.btns button{flex:1;padding:15px;font:inherit;font-weight:800;font-size:16px;border:2px solid #000;border-radius:4px;cursor:pointer;box-shadow:3px 3px 0 #000}
+#dl{background:var(--blue);color:#000}.opt{display:flex;gap:6px;margin:14px 18px 0;align-items:center;flex-wrap:wrap;font-size:13px}.opt span{width:100%;opacity:.8}.opt button{flex:1;padding:9px 4px;font:inherit;font-size:13px;background:var(--ink2);color:var(--text);border:2px solid #3a3a40;border-radius:4px;cursor:pointer}.opt button.on{border-color:var(--blue);background:rgba(22,151,220,.3);font-weight:800}
+#rs{background:var(--ink2);color:var(--text);flex:0 0 90px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9;padding:16px}
+#ov img{max-width:100%;max-height:72vh;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero">
+  <svg id="art" viewBox="0 0 460 210" preserveAspectRatio="xMidYMid slice"></svg>
+  <h1>2026 아토 연말결산</h1>
+ </div>
+ <p class="hint">공연을 탭하세요<br><b>1번</b> 관람 · <b style="color:#ff5a5f">2번</b> 최애 · <b style="color:#fff">3번</b> 해제</p>
+ <div class="count"><div class="big"><span id="n">0</span><small> / <span id="tot">0</span></small></div><div class="sub">관람 <span id="seen">0</span>회 · 최애 <span id="fav">0</span>회</div><div class="sq" id="sq"></div></div>
+ <div id="list"></div>
+ <div class="btns"><button id="rs">초기화</button><button id="dl">이미지 저장</button></div>
+</div>
+<div id="ov"><div style="font-size:14px;text-align:center;line-height:1.5">결과 이미지예요 · 길게 눌러 저장하거나 캡처하세요</div><img id="oi" alt=""><button onclick="this.parentNode.style.display='none'" style="padding:10px 22px;font:inherit">닫기</button></div>
+<script>
+// ★ 공연 목록: [날짜, 장소]
+const SHOWS=[
+["2026-11-21","창원컨벤션센터"],
+["2026-11-20","언플러그드"],
+["2026-10-23","우무지"],
+["2026-10-15","언플러그드 라운지"],
+["2026-10-11","FF"],
+["2026-10-02","FF"],
+["2026-09-18","프리버드"],
+["2026-09-16","아지토홀"],
+["2026-09-11","제비다방"],
+["2026-08-21","프리버드"],
+["2026-07-31","프리버드"],
+["2026-06-26","사꽃"],
+["2026-06-13","프리버드"],
+["2026-06-12","언플러그드"],
+["2026-05-23","FF"],
+["2026-05-15","NC문화재단"],
+["2026-05-01","프리버드"],
+["2026-04-19","얼라이브홀"],
+["2026-04-11","샤프"],
+["2026-03-29","엔젤리즘"],
+["2026-03-27","FF"],
+["2026-03-22","프리버드"],
+["2026-02-28","후케스"],
+["2026-02-13","프리버드"],
+["2026-01-16","프리버드"],
+["2026-01-10","FF"],
+["2026-01-09","제비다방"]
+].sort((a,b)=>a[0]<b[0]?-1:1);
+const BLUE="#1697dc",RED="#e0141b",PINK="#f6d9ee",KEY="live2026:";
+const WD=["일","월","화","수","목","금","토"];
+const sid=s=>KEY+s[0]+"|"+s[1];
+let st={};
+try{SHOWS.forEach(s=>{const v=localStorage.getItem(sid(s));if(v)st[sid(s)]=+v})}catch(e){}
+function save(s){try{st[sid(s)]?localStorage.setItem(sid(s),st[sid(s)]):localStorage.removeItem(sid(s))}catch(e){}}
+function starPts(x,y,r1,r2,n,seed){let p=[],a=seed||1;for(let i=0;i<n*2;i++){a=(a*9301+49297)%233280;const j=0.75+0.5*(a/233280);const r=i%2?r2:r1*j;const t=Math.PI*i/n-Math.PI/2;p.push([x+r*Math.cos(t),y+r*Math.sin(t)])}return p}
+// hero art
+(function(){const A=document.getElementById("art");let h="";
+h+=`<circle cx="270" cy="62" r="34" fill="${BLUE}" stroke="#000" stroke-width="3"/><circle cx="205" cy="96" r="40" fill="${BLUE}" stroke="#000" stroke-width="3"/>`;
+[[50,50,42,14,9,3],[120,40,22,8,8,7],[360,45,38,12,9,5],[420,100,22,8,8,9],[40,150,18,7,8,4]].forEach(s=>{h+=`<polygon points="${starPts(...s).map(p=>p.join(",")).join(" ")}" fill="${BLUE}" stroke="#000" stroke-width="3"/>`});
+A.innerHTML=h})();
+function render(){
+ const L=document.getElementById("list");L.innerHTML="";let cm=0;
+ SHOWS.forEach(s=>{const [y,m,d]=s[0].split("-").map(Number);
+  if(m!==cm){cm=m;const h=document.createElement("div");h.className="month";h.textContent=m+"월";L.appendChild(h)}
+  const v=st[sid(s)]||0,b=document.createElement("button");b.className="show s"+v;
+  b.innerHTML=`<div class="d">${d}<small>${WD[new Date(y,m-1,d).getDay()]}</small></div><div class="m"><div class="t"></div></div><div class="k">${v==2?"★":v==1?"✓":""}</div>`;
+  b.querySelector(".t").textContent=s[1];
+  b.onclick=()=>{st[sid(s)]=((st[sid(s)]||0)+1)%3;if(!st[sid(s)])delete st[sid(s)];save(s);render()};
+  L.appendChild(b)});
+ const seen=SHOWS.filter(s=>st[sid(s)]),fav=SHOWS.filter(s=>st[sid(s)]==2);
+ n.textContent=seen.length;tot.textContent=SHOWS.length;document.getElementById("seen").textContent=seen.length;document.getElementById("fav").textContent=fav.length;
+ sq.innerHTML=SHOWS.map(s=>{const v=st[sid(s)]||0;return `<i class="${v==2?"fav":v?"on":""}"></i>`}).join("");
+}
+document.getElementById("rs").onclick=()=>{if(!confirm("모든 체크를 초기화할까요?"))return;SHOWS.forEach(s=>{delete st[sid(s)];save(s)});render()};
+let ratio="3:4";
+function makeImg(){
+ const W=1080,H=ratio==="1:1"?1080:1440,sm=H===1080,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const F='"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+ x.fillStyle="#1a1a1c";x.fillRect(0,0,W,H);
+ x.lineJoin="round";x.textBaseline="alphabetic";
+ const path=p=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath()};
+ const poly=(p)=>{path(p);x.fillStyle=BLUE;x.fill();x.lineWidth=5;x.strokeStyle="#000";x.stroke()};
+ const k=sm?0.72:1;x.save();x.translate(W*(1-k)/2,0);x.scale(k,k);
+ [[150,120,100,34,10,3],[340,90,46,18,9,7],[900,110,86,30,10,5],[1000,250,40,15,9,9],[60,260,34,13,9,4]].forEach(s=>poly(starPts(...s)));
+ [[640,150,52],[540,215,62]].forEach(o=>{x.beginPath();x.arc(o[0],o[1],o[2],0,7);x.fillStyle=BLUE;x.fill();x.lineWidth=5;x.strokeStyle="#000";x.stroke()});
+ x.restore();
+ const tx=(t,px,py,size,fill,w,al)=>{x.textAlign=al||"left";x.font=`${w||800} ${size}px ${F}`;x.lineWidth=Math.max(2,size/9);x.strokeStyle="#000";x.strokeText(t,px,py);x.fillStyle=fill;x.fillText(t,px,py)};
+ const fit=(t,maxw,size,w)=>{while(size>11){x.font=`${w} ${size}px ${F}`;if(x.measureText(t).width<=maxw)break;size--}return size};
+ const seen=SHOWS.filter(s=>st[sid(s)]),fav=SHOWS.filter(s=>st[sid(s)]==2),N=SHOWS.length;
+ const ty=sm?250:345;
+ tx("2026 아토 연말결산",W/2,ty,sm?60:72,BLUE,800,"center");
+ tx("관람 "+seen.length+" / "+N+"  ·  최애 "+fav.length,W/2,ty+(sm?38:46),22,PINK,500,"center");
+ // months -> blocks
+ const by={};SHOWS.forEach(s=>{const m=+s[0].split("-")[1];(by[m]=by[m]||[]).push(s)});
+ const blocks=Object.keys(by).map(Number).sort((p,q)=>p-q).map(m=>({m,list:by[m],u:1.4+by[m].length}));
+ const NC=sm?4:3,total=blocks.reduce((t,b)=>t+b.u,0),target=total/NC;
+ const cols=Array.from({length:NC},()=>({h:0,b:[]}));let ci=0;
+ blocks.forEach(b=>{if(ci<NC-1&&cols[ci].h>0&&cols[ci].h+b.u/2>target)ci++;cols[ci].b.push(b);cols[ci].h+=b.u});
+ const top=ty+(sm?70:90),bot=H-(sm?150:170),mh=Math.max(...cols.map(c=>c.h)),u=Math.min(60,(bot-top)/mh);
+ const cw=(W-160)/NC;
+ cols.forEach((col,ix)=>{let y=top;const cx=80+ix*cw;
+  col.b.forEach(b=>{
+   tx(b.m+"월",cx,y+u*0.95,Math.min(36,u*0.62),BLUE,800);
+   x.strokeStyle=BLUE;x.lineWidth=2;x.setLineDash([6,6]);x.beginPath();x.moveTo(cx,y+u*1.15);x.lineTo(cx+cw-24,y+u*1.15);x.stroke();x.setLineDash([]);
+   y+=u*1.4;
+   b.list.forEach(s=>{const v=st[sid(s)]||0,d=+s[0].split("-")[2],cl=v==2?"#ff5a5f":v==1?BLUE:"#6d6d75",my=y+u*0.62,fs=Math.min(24,u*0.44);
+    x.fillStyle=cl;x.fillRect(cx,my-fs*0.4-3,10,10);if(!v){x.fillStyle="#1a1a1c";x.fillRect(cx+3,my-fs*0.4,4,4)}
+    tx(d+"일",cx+18,my,fs,cl,800);
+    const nm=(v==2?"★ ":"")+s[1],mw=cw-24-18-fs*2.6,sz=fit(nm,mw,fs*0.95,600),vx=cx+18+fs*2.6;
+    tx(nm,vx,my,sz,v?PINK:"#6d6d75",600);
+    y+=u})
+  })});
+ // bottom track in order (one per show)
+ const left=70,slot=(W-140)/N,cy=H-(sm?75:85);
+ for(let i=0;i<N;i++){const v=st[sid(SHOWS[i])]||0,cx=left+slot*(i+.5),bw=slot*0.78,h=52;x.fillStyle=v==2?RED:v?BLUE:"#3a3a40";x.fillRect(cx-bw/2,cy-h/2,bw,h)}
+ x.lineWidth=28;x.strokeStyle=RED;x.strokeRect(14,14,W-28,H-28);
+ return c}
+document.getElementById("dl").onclick=async()=>{
+ const c=makeImg();
+ document.getElementById("oi").src=c.toDataURL("image/png");document.getElementById("ov").style.display="flex";
+ try{const blob=await new Promise(r=>c.toBlob(r,"image/png"));const dls=await claude.use("downloads");if(dls)await dls.save({filename:"2026-ato-recap.png",data:blob})}catch(e){}
+};
+render();
+</script>
+</body>
+</html>
