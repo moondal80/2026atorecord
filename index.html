@@ -150,24 +150,14 @@ function makeImg(){
  tx("2026 아토 연말결산",W/2,ty,sm?60:72,BLUE,800,"center");
  tx("관람 "+seen.length+" / "+N+"  ·  최애 "+fav.length,W/2,ty+(sm?38:46),22,PINK,500,"center");
  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
- if(song){const px=80,py=ty+72,pw=W-160,ph=180,t0=px+172,rx=px+pw-30,pr=0.4,fm=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
-  rr(px,py,pw,ph,24);x.fillStyle="rgba(22,151,220,.16)";x.fill();x.lineWidth=3;x.strokeStyle=BLUE;x.stroke();
-  const im=IMG[song.c];if(im&&im.complete&&im.naturalWidth){x.save();rr(px+20,py+26,128,128,14);x.clip();x.drawImage(im,px+20,py+26,128,128);x.restore()}
-  tx("올해의 노래",t0,py+42,22,BLUE,700);
-  tx(song.t,t0,py+90,fit(song.t,rx-t0,42,800),PINK,800);
-  tx("ATO · "+song.a,t0,py+118,fit("ATO · "+song.a,rx-t0-180,22,500),"#b9a6b4",500);
-  x.fillStyle=PINK;const cy0=py+34,cx0=rx-70;
-  path([[cx0-46,cy0],[cx0-30,cy0-10],[cx0-30,cy0+10]]);x.fill();x.fillRect(cx0-8,cy0-11,6,22);x.fillRect(cx0+4,cy0-11,6,22);path([[cx0+46,cy0],[cx0+30,cy0-10],[cx0+30,cy0+10]]);x.fill();
-  const bw=rx-t0;rr(t0,py+136,bw,8,4);x.fillStyle="#3a3a40";x.fill();rr(t0,py+136,bw*pr,8,4);x.fillStyle=BLUE;x.fill();
-  x.beginPath();x.arc(t0+bw*pr,py+140,12,0,7);x.fillStyle=PINK;x.fill();x.lineWidth=3;x.strokeStyle=BLUE;x.stroke();
-  tx(fm(Math.floor(song.d*pr)),t0,py+170,20,"#b9a6b4",500);tx(fm(song.d),rx,py+170,20,"#b9a6b4",500,"right")}
+ if(song)tx("♪ 올해의 노래 · "+song.t,W/2,ty+86,26,BLUE,700,"center");
  // months -> blocks
  const by={};SHOWS.forEach(s=>{const m=+s[0].split("-")[1];(by[m]=by[m]||[]).push(s)});
  const blocks=Object.keys(by).map(Number).sort((p,q)=>p-q).map(m=>({m,list:by[m],u:1.4+by[m].length}));
  const NC=sm?4:3,total=blocks.reduce((t,b)=>t+b.u,0),target=total/NC;
  const cols=Array.from({length:NC},()=>({h:0,b:[]}));let ci=0;
  blocks.forEach(b=>{if(ci<NC-1&&cols[ci].h>0&&cols[ci].h+b.u/2>target)ci++;cols[ci].b.push(b);cols[ci].h+=b.u});
- const top=ty+(sm?70:(song?272:90)),bot=H-(sm?150:170),mh=Math.max(...cols.map(c=>c.h)),u=Math.min(60,(bot-top)/mh);
+ const top=ty+(sm?70:(song?130:90)),bot=H-(sm?150:170),mh=Math.max(...cols.map(c=>c.h)),u=Math.min(60,(bot-top)/mh);
  const cw=(W-160)/NC;
  cols.forEach((col,ix)=>{let y=top;const cx=80+ix*cw;
   col.b.forEach(b=>{
