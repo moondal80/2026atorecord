@@ -127,8 +127,8 @@ const SONGS=[{"t": "아비달", "c": "avidal", "a": "아비달", "d": 230}, {"t"
 const IMG={};for(const k in COVER){const i=new Image();i.src=COVER[k];IMG[k]=i}
 let selSong=-1;try{const v=localStorage.getItem(KEY+"song");if(v)selSong=SONGS.findIndex(q=>q.t===v)}catch(e){}
 function renderSong(){const p=document.getElementById("pick"),l=document.getElementById("plist"),s=SONGS[selSong];
- p.innerHTML=s?`<img src="${COVER[s.c]}"><div><b>${s.t}</b><span>ATO · ${s.a}</span></div><div class="arr">▼</div>`:`<div><b>노래 선택하기</b><span>이미지에 재생바로 들어가요</span></div><div class="arr">▼</div>`;
- l.innerHTML=`<button data-i="-1" class="${selSong<0?"on":""}"><div>선택 안 함<small>이미지에 노래 바를 넣지 않아요</small></div></button>`+SONGS.map((q,i)=>`<button data-i="${i}" class="${i===selSong?"on":""}"><img src="${COVER[q.c]}"><div>${q.t}<small>${q.a}</small></div></button>`).join("")}
+ p.innerHTML=s?`<img src="${COVER[s.c]}"><div><b>${s.t}</b><span>ATO · ${s.a}</span></div><div class="arr">▼</div>`:`<div><b>노래 선택하기</b><span>2026년 최고의 노래를 골라주세요</span></div><div class="arr">▼</div>`;
+ l.innerHTML=`<button data-i="-1" class="${selSong<0?"on":""}"><div>선택 안 함<small>이미지에 노래를 넣지 않아요</small></div></button>`+SONGS.map((q,i)=>`<button data-i="${i}" class="${i===selSong?"on":""}"><img src="${COVER[q.c]}"><div>${q.t}<small>${q.a}</small></div></button>`).join("")}
 document.getElementById("pick").onclick=()=>document.getElementById("plist").classList.toggle("open");
 document.getElementById("plist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;selSong=i===selSong?-1:i;try{selSong<0?localStorage.removeItem(KEY+"song"):localStorage.setItem(KEY+"song",SONGS[selSong].t)}catch(e){}document.getElementById("plist").classList.remove("open");renderSong()};
 renderSong();
